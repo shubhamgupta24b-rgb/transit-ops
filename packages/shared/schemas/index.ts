@@ -14,13 +14,14 @@ export const loginSchema = z.object({
 });
 
 export const createVehicleSchema = z.object({
-  plateNumber: z.string().min(1),
-  make: z.string().min(1),
+  registrationNumber: z.string().min(1),
   model: z.string().min(1),
-  year: z.number().int().min(1990).max(2100),
-  capacity: z.number().int().positive(),
-  status: z.nativeEnum(VehicleStatus).default(VehicleStatus.AVAILABLE),
-  odometer: z.number().nonnegative().default(0),
+  type: z.string().min(1),
+  maxCapacity: z.coerce.number().int().positive(),
+  odometer: z.coerce.number().nonnegative(),
+  acquisitionCost: z.coerce.number().nonnegative(),
+  region: z.string().min(1),
+  status: z.nativeEnum(VehicleStatus),
 });
 
 export const updateVehicleSchema = createVehicleSchema.partial();
@@ -28,8 +29,11 @@ export const updateVehicleSchema = createVehicleSchema.partial();
 export const createDriverSchema = z.object({
   name: z.string().min(1),
   licenseNumber: z.string().min(1),
-  phone: z.string().min(1),
-  status: z.nativeEnum(DriverStatus).default(DriverStatus.ACTIVE),
+  licenseCategory: z.string().min(1),
+  licenseExpiry: z.coerce.date(),
+  contactNumber: z.string().min(1),
+  safetyScore: z.coerce.number().int(),
+  status: z.nativeEnum(DriverStatus),
 });
 
 export const updateDriverSchema = createDriverSchema.partial();

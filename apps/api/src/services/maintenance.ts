@@ -1,4 +1,4 @@
-import { prisma } from "@transit-ops/db";
+import { prisma, type Prisma } from "@transit-ops/db";
 import { MaintenanceStatus, VehicleStatus } from "@transit-ops/shared/enums";
 import type { z } from "zod";
 import type { createMaintenanceSchema, updateMaintenanceSchema } from "../validators";
@@ -30,7 +30,7 @@ export async function createMaintenance(input: CreateMaintenanceInput) {
     throw new Error("Vehicle not found");
   }
 
-  return prisma.$transaction(async (tx) => {
+  return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     const record = await tx.maintenance.create({ data: input });
     if (input.status !== MaintenanceStatus.CANCELLED) {
       await tx.vehicle.update({
@@ -45,7 +45,11 @@ export async function createMaintenance(input: CreateMaintenanceInput) {
 export async function updateMaintenance(id: string, input: UpdateMaintenanceInput) {
   const existing = await getMaintenance(id);
 
-  return prisma.$transaction(async (tx) => {
+  if (input.vehicleId && input.vehicleId !== existing.vehicleId) {
+    throw new Error("Maintenance vehicle cannot be changed");
+  }
+
+  return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     const record = await tx.maintenance.update({ where: { id }, data: input });
 
     if (input.status === MaintenanceStatus.COMPLETED || input.status === MaintenanceStatus.CANCELLED) {

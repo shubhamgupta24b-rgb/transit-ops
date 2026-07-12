@@ -19,7 +19,8 @@
     "seed": "bun run prisma/seed.ts"
   },
   "dependencies": {
-    "@prisma/client": "6"
+    "@prisma/client": "6",
+    "@transit-ops/shared": "*"
   },
   "devDependencies": {
     "@transit-ops/tsconfig": "*",

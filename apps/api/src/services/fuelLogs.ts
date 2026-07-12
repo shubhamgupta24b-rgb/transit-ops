@@ -1,4 +1,4 @@
-import { prisma } from "@transit-ops/db";
+import { prisma, type Prisma } from "@transit-ops/db";
 import type { z } from "zod";
 import type { createFuelLogSchema } from "../validators";
 
@@ -22,7 +22,7 @@ export async function createFuelLog(input: CreateFuelLogInput) {
 
   const totalCost = input.liters * input.costPerLiter;
 
-  return prisma.$transaction(async (tx) => {
+  return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     const log = await tx.fuelLog.create({
       data: { ...input, totalCost },
     });

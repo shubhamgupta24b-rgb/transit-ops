@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
+import { HttpError } from "../utils/httpError";
 
 export function errorHandler(
   err: unknown,
@@ -9,6 +10,11 @@ export function errorHandler(
 ): void {
   if (err instanceof ZodError) {
     res.status(400).json({ error: "Validation failed", details: err.flatten() });
+    return;
+  }
+
+  if (err instanceof HttpError) {
+    res.status(err.statusCode).json({ error: err.message });
     return;
   }
 

@@ -18,11 +18,12 @@ export interface User {
 
 export interface Vehicle {
   id: string;
-  plateNumber: string;
-  make: string;
+  registrationNumber: string;
   model: string;
-  year: number;
-  capacity: number;
+  type: string;
+  maxCapacity: number;
+  acquisitionCost: number;
+  region: string;
   status: VehicleStatus;
   odometer: number;
   createdAt: Date;
@@ -33,7 +34,10 @@ export interface Driver {
   id: string;
   name: string;
   licenseNumber: string;
-  phone: string;
+  licenseCategory: string;
+  licenseExpiry: Date;
+  contactNumber: string;
+  safetyScore: number;
   status: DriverStatus;
   createdAt: Date;
   updatedAt: Date;

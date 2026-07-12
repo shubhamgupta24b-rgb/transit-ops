@@ -10,21 +10,23 @@ datasource db {
 enum Role {
   ADMIN
   FLEET_MANAGER
+  SAFETY_OFFICER
   DISPATCHER
+  FINANCIAL_ANALYST
   ACCOUNTANT
 }
 
 enum VehicleStatus {
   AVAILABLE
-  IN_USE
-  MAINTENANCE
-  OUT_OF_SERVICE
+  ON_TRIP
+  IN_SHOP
+  RETIRED
 }
 
 enum DriverStatus {
-  ACTIVE
-  INACTIVE
-  ON_LEAVE
+  AVAILABLE
+  ON_TRIP
+  OFF_DUTY
   SUSPENDED
 }
 
@@ -61,32 +63,36 @@ model User {
 }
 
 model Vehicle {
-  id          String        @id @default(uuid())
-  plateNumber String        @unique
-  make        String
-  model       String
-  year        Int
-  capacity    Int
-  status      VehicleStatus @default(AVAILABLE)
-  odometer    Float         @default(0)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  trips       Trip[]
-  maintenance Maintenance[]
-  fuelLogs    FuelLog[]
-  expenses    Expense[]
+  id                String        @id @default(uuid())
+  registrationNumber String        @unique
+  model             String
+  type              String
+  maxCapacity       Int
+  odometer          Float         @default(0)
+  acquisitionCost   Float
+  region            String
+  status            VehicleStatus @default(AVAILABLE)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  trips             Trip[]
+  maintenance       Maintenance[]
+  fuelLogs          FuelLog[]
+  expenses          Expense[]
 }
 
 model Driver {
-  id            String       @id @default(uuid())
-  name          String
-  licenseNumber String       @unique
-  phone         String
-  status        DriverStatus @default(ACTIVE)
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
-  trips         Trip[]
-  fuelLogs      FuelLog[]
+  id              String       @id @default(uuid())
+  name            String
+  licenseNumber   String       @unique
+  licenseCategory String
+  licenseExpiry   DateTime
+  contactNumber   String
+  safetyScore     Int
+  status          DriverStatus @default(AVAILABLE)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  trips           Trip[]
+  fuelLogs        FuelLog[]
 }
 
 model Trip {

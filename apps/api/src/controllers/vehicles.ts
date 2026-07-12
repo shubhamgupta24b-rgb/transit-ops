@@ -25,3 +25,8 @@ export const update = asyncHandler(async (req: Request, res: Response) => {
   const vehicle = await vehicleService.updateVehicle(paramId(req), input);
   res.json(vehicle);
 });
+
+export const remove = asyncHandler(async (req: Request, res: Response) => {
+  const vehicle = await vehicleService.deleteVehicle(paramId(req));
+  res.json(vehicle);
+});

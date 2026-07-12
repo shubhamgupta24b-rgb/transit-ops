@@ -43,7 +43,7 @@ bun run db:migrate
 bun run db:seed
 ```
 
-PostgreSQL runs via Docker Compose on `localhost:5432` with database `transitops` (user/password: `transitops` / `transitops`). Override `DATABASE_URL` in `.env` if you use a different Postgres instance.
+PostgreSQL runs via Docker Compose on `localhost:5433` with database `transitops` (user/password: `transitops` / `transitops`). Override `DATABASE_URL` in `.env` if you use a different Postgres instance.
 
 ### Development
 
