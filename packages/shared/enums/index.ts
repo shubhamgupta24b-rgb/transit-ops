@@ -1,0 +1,42 @@
+export enum Role {
+  ADMIN = "ADMIN",
+  FLEET_MANAGER = "FLEET_MANAGER",
+  DISPATCHER = "DISPATCHER",
+  ACCOUNTANT = "ACCOUNTANT",
+}
+
+export enum VehicleStatus {
+  AVAILABLE = "AVAILABLE",
+  IN_USE = "IN_USE",
+  MAINTENANCE = "MAINTENANCE",
+  OUT_OF_SERVICE = "OUT_OF_SERVICE",
+}
+
+export enum DriverStatus {
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
+  ON_LEAVE = "ON_LEAVE",
+  SUSPENDED = "SUSPENDED",
+}
+
+export enum TripStatus {
+  SCHEDULED = "SCHEDULED",
+  IN_PROGRESS = "IN_PROGRESS",
+  COMPLETED = "COMPLETED",
+  CANCELLED = "CANCELLED",
+}
+
+export enum MaintenanceStatus {
+  SCHEDULED = "SCHEDULED",
+  IN_PROGRESS = "IN_PROGRESS",
+  COMPLETED = "COMPLETED",
+  CANCELLED = "CANCELLED",
+}
+
+export enum ExpenseCategory {
+  FUEL = "FUEL",
+  MAINTENANCE = "MAINTENANCE",
+  INSURANCE = "INSURANCE",
+  TOLLS = "TOLLS",
+  OTHER = "OTHER",
+}

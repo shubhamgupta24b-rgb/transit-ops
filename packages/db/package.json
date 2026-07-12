@@ -1,0 +1,31 @@
+{
+  "name": "@transit-ops/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed": "bun run prisma/seed.ts",
+    "db:studio": "prisma studio",
+    "check-types": "tsc --noEmit"
+  },
+  "prisma": {
+    "seed": "bun run prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6"
+  },
+  "devDependencies": {
+    "@transit-ops/tsconfig": "*",
+    "@types/node": "^26.1.1",
+    "bcryptjs": "^3.0.3",
+    "prisma": "6",
+    "typescript": "5.9.2"
+  }
+}

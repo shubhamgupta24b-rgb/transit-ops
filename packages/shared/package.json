@@ -1,0 +1,21 @@
+{
+  "name": "@transit-ops/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./enums": "./enums/index.ts",
+    "./types": "./types/index.ts",
+    "./schemas": "./schemas/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "3"
+  },
+  "devDependencies": {
+    "@transit-ops/tsconfig": "*",
+    "typescript": "5.9.2"
+  }
+}

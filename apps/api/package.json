@@ -1,0 +1,33 @@
+{
+  "name": "api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --env-file=../../.env --watch src/index.ts",
+    "build": "tsc",
+    "start": "bun dist/index.js",
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@transit-ops/db": "*",
+    "@transit-ops/shared": "*",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "4",
+    "jsonwebtoken": "^9.0.3",
+    "zod": "3"
+  },
+  "devDependencies": {
+    "@transit-ops/eslint-config": "*",
+    "@transit-ops/tsconfig": "*",
+    "@types/bcryptjs": "^3.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.1.1",
+    "eslint": "^10.7.0",
+    "typescript": "5.9.2"
+  }
+}

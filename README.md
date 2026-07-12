@@ -1,159 +1,75 @@
-# Turborepo starter
+# TransitOps
 
-This Turborepo starter is maintained by the Turborepo core team.
+Fleet operations platform for managing vehicles, drivers, trips, maintenance, fuel logs, and expenses.
 
-## Using this example
+## Assumptions (§0)
 
-Run the following command:
+1. **Single fleet operator** — the system serves one organization; multi-tenancy is out of scope.
+2. **One active trip per vehicle and per driver** — a vehicle or driver cannot be assigned to more than one `SCHEDULED` or `IN_PROGRESS` trip at a time.
+3. **Only `ACTIVE` drivers are assignable** — drivers with `INACTIVE`, `ON_LEAVE`, or `SUSPENDED` status cannot be assigned new trips.
+4. **Vehicle status gates trip assignment** — only `AVAILABLE` vehicles can be assigned; `MAINTENANCE` and `IN_USE` vehicles are blocked.
+5. **All monetary values are in INR (₹)** — fuel logs, maintenance costs, and expenses use a single currency with no conversion.
 
-```sh
-npx create-turbo@latest
+## Structure
+
+```
+transitops/
+├── apps/
+│   ├── web/          # React + Tailwind frontend (Vite)
+│   └── api/          # Express backend (Bun)
+├── packages/
+│   ├── db/           # Prisma schema + client
+│   ├── shared/       # types, enums, zod schemas
+│   ├── ui/           # shared UI components (optional)
+│   └── config/       # eslint + tsconfig
 ```
 
-## What's inside?
+## Getting Started
 
-This Turborepo includes the following packages/apps:
+### Prerequisites
 
-### Apps and Packages
+- [Bun](https://bun.sh) 1.3+
+- [Docker](https://www.docker.com/) (for local PostgreSQL)
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+### Setup
 
 ```sh
-cd my-turborepo
-turbo build
+bun install
+cp .env.example .env
+cp .env packages/db/.env
+bun run db:up
+bun run db:generate
+bun run db:migrate
+bun run db:seed
 ```
 
-Without global `turbo`, use your package manager:
+PostgreSQL runs via Docker Compose on `localhost:5432` with database `transitops` (user/password: `transitops` / `transitops`). Override `DATABASE_URL` in `.env` if you use a different Postgres instance.
+
+### Development
 
 ```sh
-cd my-turborepo
-npx turbo build
-bun dlx turbo build
-bun exec turbo build
+bun run dev
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+- Web: http://localhost:3000
+- API: http://localhost:3001
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+### Demo Users
 
-```sh
-turbo build --filter=docs
-```
+| Role          | Email                       | Password     |
+|---------------|-----------------------------|--------------|
+| Admin         | admin@transitops.local      | password123  |
+| Fleet Manager | manager@transitops.local    | password123  |
+| Dispatcher    | dispatcher@transitops.local | password123  |
+| Accountant    | accountant@transitops.local | password123  |
 
-Without global `turbo`:
+## Scripts
 
-```sh
-npx turbo build --filter=docs
-bun exec turbo build --filter=docs
-bun exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-bun exec turbo dev
-bun exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-bun exec turbo dev --filter=web
-bun exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-bun exec turbo login
-bun exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-bun exec turbo link
-bun exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+| Command            | Description                    |
+|--------------------|--------------------------------|
+| `bun run dev`      | Start web + api in parallel    |
+| `bun run build`    | Build all packages             |
+| `bun run lint`     | Lint all packages              |
+| `bun run db:up`    | Start PostgreSQL (Docker)      |
+| `bun run db:migrate` | Run Prisma migrations        |
+| `bun run db:seed`  | Seed demo users and sample data|

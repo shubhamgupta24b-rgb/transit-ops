@@ -26,6 +26,11 @@ coverage
 out/
 build
 dist
+*.tsbuildinfo
+
+# Prisma
+*.db
+*.db-journal
 
 
 # Debug
