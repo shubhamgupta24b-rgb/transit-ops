@@ -1,15 +1,13 @@
 import {
   PrismaClient,
-} from "@prisma/client";
-import { hash } from "bcryptjs";
-import {
   DriverStatus,
   ExpenseCategory,
   MaintenanceStatus,
   Role,
   TripStatus,
   VehicleStatus,
-} from "../../shared/enums/index.ts";
+} from "@prisma/client";
+import { hash } from "bcryptjs";
 
 const prisma = new PrismaClient();
 
